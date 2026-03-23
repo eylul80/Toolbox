@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolBox Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --or:#FF5C1A;--or2:#FF8C42;
+  --bg:#0E0E0E;--card:#1C1C1C;--card2:#242424;
+  --border:rgba(255,92,26,0.2);--glow:rgba(255,92,26,0.12);
+  --text:#F0EBE3;--muted:#777;--green:#2ECC71;
+  --r:14px;--hf:'Syne',sans-serif;--bf:'DM Sans',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--bf);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 90% 0%,rgba(255,92,26,0.1) 0%,transparent 60%),radial-gradient(ellipse 50% 70% at 0% 100%,rgba(255,140,66,0.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(14,14,14,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:60px}
+.logo{font-family:var(--hf);font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.logo-box{width:30px;height:30px;background:var(--or);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.logo em{color:var(--or);font-style:normal}
+.lang-sw{display:flex;gap:3px;background:var(--card2);border-radius:8px;padding:3px}
+.lb{padding:4px 12px;border-radius:6px;border:none;cursor:pointer;font-family:var(--bf);font-size:12px;font-weight:500;background:transparent;color:var(--muted);transition:.2s}
+.lb.on{background:var(--or);color:#fff}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:60px 20px 40px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--glow);border:1px solid var(--border);color:var(--or2);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:500;margin-bottom:20px;animation:fu .5s ease both}
+h1{font-family:var(--hf);font-size:clamp(32px,8vw,68px);font-weight:800;line-height:1.05;letter-spacing:-1px;animation:fu .6s .1s ease both}
+h1 em{color:var(--or);font-style:normal}
+.sub{margin-top:14px;color:var(--muted);font-size:clamp(14px,2vw,17px);max-width:500px;margin-inline:auto;line-height:1.6;animation:fu .6s .2s ease both}
+
+/* SEARCH */
+.sw{position:relative;z-index:1;max-width:440px;margin:28px auto 50px;animation:fu .6s .3s ease both}
+.sw input{width:100%;padding:13px 44px 13px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--bf);font-size:14px;outline:none;transition:.2s}
+.sw input:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--glow)}
+.sw input::placeholder{color:var(--muted)}
+.si{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:16px}
+
+/* GRID */
+.sec{position:relative;z-index:1;padding:0 16px 80px;max-width:960px;margin:0 auto}
+.sec-lbl{font-family:var(--hf);font-size:11px;letter-spacing:3px;color:var(--or);text-transform:uppercase;margin-bottom:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;cursor:pointer;transition:.25s;position:relative;overflow:hidden;animation:fu .5s ease both}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left,var(--glow),transparent 70%);opacity:0;transition:.3s}
+.card:hover{border-color:var(--or);transform:translateY(-3px);box-shadow:0 10px 36px rgba(255,92,26,0.15)}
+.card:hover::before{opacity:1}
+.ci{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 4px 14px rgba(255,92,26,0.3)}
+.ct{font-family:var(--hf);font-size:17px;font-weight:700;margin-bottom:5px}
+.cd{color:var(--muted);font-size:13px;line-height:1.5}
+.ctag{display:inline-block;margin-top:10px;padding:2px 9px;background:var(--glow);color:var(--or2);border-radius:5px;font-size:11px;font-weight:500}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.75);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:14px}
+.ov.open{display:flex;animation:fi .2s ease}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;padding:28px;position:relative;animation:su .3s ease}
+.mc{position:absolute;top:14px;right:14px;background:var(--card2);border:none;color:var(--muted);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.mc:hover{background:var(--or);color:#fff}
+.mt{font-family:var(--hf);font-size:22px;font-weight:800;margin-bottom:5px}
+.md{color:var(--muted);font-size:13px;margin-bottom:22px}
+
+/* INPUTS */
+.ta{display:flex;flex-direction:column;gap:13px}
+label{font-size:12px;color:var(--muted);font-weight:500;display:block;margin-bottom:5px}
+.inp{width:100%;padding:11px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--bf);font-size:14px;outline:none;transition:.2s}
+.inp:focus{border-color:var(--or)}
+textarea.inp{resize:vertical;min-height:90px}
+select.inp{cursor:pointer}
+.btn{padding:11px 22px;border-radius:9px;border:none;cursor:pointer;font-family:var(--hf);font-size:13px;font-weight:700;transition:.2s}
+.bp{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff;box-shadow:0 4px 14px rgba(255,92,26,0.3)}
+.bp:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(255,92,26,0.4)}
+.bs{background:var(--card2);color:var(--text)}
+.br{display:flex;gap:9px;flex-wrap:wrap}
+.rb{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:13px;font-size:13px;line-height:1.6;word-break:break-word;display:none}
+.rb.show{display:block}
+.rb.ok{border-color:var(--green);color:var(--green)}
+
+/* UPLOAD */
+.up{border:2px dashed var(--border);border-radius:11px;padding:28px;text-align:center;cursor:pointer;transition:.2s}
+.up:hover{border-color:var(--or);background:var(--glow)}
+.up p{color:var(--muted);font-size:13px;margin-top:7px}
+.up .ui{font-size:28px}
+#img-prev{max-width:100%;border-radius:9px;margin-top:8px;display:none}
+
+/* RANGE */
+.rr{display:flex;align-items:center;gap:10px}
+.rr input[type=range]{flex:1;accent-color:var(--or)}
+.rv{font-size:13px;color:var(--or);min-width:40px;text-align:right}
+
+/* QR */
+#qr-wrap{display:flex;justify-content:center;padding:10px 0}
+#qr-wrap canvas,#qr-wrap img{border-radius:10px!important}
+
+/* VIDEO */
+#vid-player{width:100%;border-radius:9px;margin-top:6px}
+#vid-info{margin-top:10px;padding:11px;background:var(--card2);border-radius:9px;font-size:13px;color:var(--muted);line-height:1.9;display:none}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:28px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+footer em{color:var(--or);font-style:normal}
+
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes su{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.hero{padding:44px 14px 28px}.modal{padding:18px}nav{padding:0 14px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="logo-box">⚡</div>Tool<em>Box</em> Pro</div>
+  <div class="lang-sw">
+    <button class="lb on" onclick="setLang('tr')">TR</button>
+    <button class="lb" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">⚡ <span class="t" data-tr="6 Güçlü Araç" data-en="6 Powerful Tools">6 Güçlü Araç</span></div>
+  <h1><em class="t" data-tr="Akıllı Araçlar," data-en="Smart Tools,">Akıllı Araçlar,</em><br><span class="t" data-tr="Her Şey Burada" data-en="Everything Here">Her Şey Burada</span></h1>
+  <p class="sub t" data-tr="Görsel, video, çeviri, QR ve PDF araçları — tamamen ücretsiz ve reklamsız." data-en="Image, video, translation, QR and PDF tools — completely free and ad-free.">Görsel, video, çeviri, QR ve PDF araçları — tamamen ücretsiz ve reklamsız.</p>
+</section>
+
+<div class="sw">
+  <input type="text" id="si" placeholder="Araç ara..." oninput="filter()" data-ptr="Araç ara..." data-pen="Search tools...">
+  <div class="si">🔍</div>
+</div>
+
+<div class="sec">
+  <div class="sec-lbl t" data-tr="— TÜM ARAÇLAR" data-en="— ALL TOOLS">— TÜM ARAÇLAR</div>
+  <div class="grid" id="grid">
+
+    <div class="card" onclick="open_('tr')" data-tr="Metin Çeviri" data-en="Text Translate">
+      <div class="ci">🌐</div>
+      <div class="ct t" data-tr="Metin Çeviri" data-en="Text Translate">Metin Çeviri</div>
+      <div class="cd t" data-tr="Metni 10+ dile anında çevirin." data-en="Translate text into 10+ languages.">Metni 10+ dile anında çevirin.</div>
+      <span class="ctag t" data-tr="Ücretsiz" data-en="Free">Ücretsiz</span>
+    </div>
+
+    <div class="card" onclick="open_('bg')" data-tr="Arka Plan Kaldır" data-en="Remove Background">
+      <div class="ci">🖼️</div>
+      <div class="ct t" data-tr="Arka Plan Kaldır" data-en="Remove Background">Arka Plan Kaldır</div>
+      <div class="cd t" data-tr="Görselin arka planını tek tıkla sil." data-en="Remove image background in one click.">Görselin arka planını tek tıkla sil.</div>
+      <span class="ctag t" data-tr="Ücretsiz" data-en="Free">Ücretsiz</span>
+    </div>
+
+    <div class="card" onclick="open_('rs')" data-tr="Görsel Boyutlandır" data-en="Image Resize">
+      <div class="ci">📐</div>
+      <div class="ct t" data-tr="Görsel Boyutlandır" data-en="Image Resize">Görsel Boyutlandır</div>
+      <div class="cd t" data-tr="Görseli istediğin boyuta getir ve indir." data-en="Resize image to any dimension and download.">Görseli istediğin boyuta getir ve indir.</div>
+      <span class="ctag t" data-tr="Ücretsiz" data-en="Free">Ücretsiz</span>
+    </div>
+
+    <div class="card" onclick="open_('qr')" data-tr="QR Kod Oluştur" data-en="QR Code">
+      <div class="ci">📱</div>
+      <div class="ct t" data-tr="QR Kod Oluştur" data-en="QR Code Generator">QR Kod Oluştur</div>
+      <div class="cd t" data-tr="Link veya metinden anında QR kod üret." data-en="Generate QR codes from links or text instantly.">Link veya metinden anında QR kod üret.</div>
+      <span class="ctag t" data-tr="Ücretsiz" data-en="Free">Ücretsiz</span>
+    </div>
+
+    <div class="card" onclick="open_('pdf')" data-tr="PDF Araçları" data-en="PDF Tools">
+      <div class="ci">📄</div>
+      <div class="ct t" data-tr="PDF Araçları" data-en="PDF Tools">PDF Araçları</div>
+      <div class="cd t" data-tr="PDF bilgilerini gör ve indir." data-en="View PDF info and download it.">PDF bilgilerini gör ve indir.</div>
+      <span class="ctag t" data-tr="Ücretsiz" data-en="Free">Ücretsiz</span>
+    </div>
+
+    <div class="card" onclick="open_('vid')" data-tr="Video Düzenle" data-en="Video Editor">
+      <div class="ci">🎬</div>
+      <div class="ct t" data-tr="Video Düzenle" data-en="Video Editor">Video Düzenle</div>
+      <div class="cd t" data-tr="Videoyu oynat, bilgilerini gör, kırp." data-en="Play video, view details and trim it.">Videoyu oynat, bilgilerini gör, kırp.</div>
+      <span class="ctag t" data-tr="Ücretsiz" data-en="Free">Ücretsiz</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="ov" id="ov" onclick="closeOv(event)">
+  <div class="modal" id="modal">
+    <button class="mc" onclick="closeMod()">✕</button>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<footer>
+  <p>⚡ <strong>ToolBox Pro</strong> — <em class="t" data-tr="Tamamen ücretsiz" data-en="Completely free">Tamamen ücretsiz</em> &amp; <em class="t" data-tr="tarayıcıda çalışır" data-en="runs in browser">tarayıcıda çalışır</em></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ── LANG ──────────────────────────────────────
+let L='tr';
+function setLang(l){
+  L=l;
+  document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('on',b.textContent.toLowerCase()===l));
+  document.querySelectorAll('.t[data-tr]').forEach(el=>el.textContent=el.dataset[l]||el.dataset.tr);
+  const si=document.getElementById('si');
+  if(si) si.placeholder=l==='tr'?'Araç ara...':'Search tools...';
+}
+
+// ── SEARCH ────────────────────────────────────
+function filter(){
+  const q=document.getElementById('si').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    const n=(c.dataset[L]||c.dataset.tr||'').toLowerCase();
+    c.style.display=n.includes(q)?'':'none';
+  });
+}
+
+// ── MODAL ─────────────────────────────────────
+function open_(id){
+  document.getElementById('mc').innerHTML=TOOLS[id]();
+  document.getElementById('ov').classList.add('open');
+  if(id==='qr') setTimeout(initQR,80);
+}
+function closeMod(){document.getElementById('ov').classList.remove('open');}
+function closeOv(e){if(e.target.id==='ov')closeMod();}
+
+// ── TOOLS ─────────────────────────────────────
+const TOOLS={
+
+  // 1. TRANSLATE (Google Translate iframe)
+  tr:()=>`
+    <div class="mt">🌐 ${L==='tr'?'Metin Çeviri':'Text Translate'}</div>
+    <div class="md">${L==='tr'?'Metni girin, dil seçin, çevirin.':'Enter text, select language, translate.'}</div>
+    <div class="ta">
+      <div>
+        <label>${L==='tr'?'Metin':'Text'}</label>
+        <textarea class="inp" id="ti" placeholder="${L==='tr'?'Buraya yazın...':'Type here...'}" rows="4"></textarea>
+      </div>
+      <div>
+        <label>${L==='tr'?'Hedef Dil':'Target Language'}</label>
+        <select class="inp" id="tl">
+          <option value="en">🇬🇧 İngilizce</option>
+          <option value="de">🇩🇪 Almanca</option>
+          <option value="fr">🇫🇷 Fransızca</option>
+          <option value="es">🇪🇸 İspanyolca</option>
+          <option value="ar">🇸🇦 Arapça</option>
+          <option value="ru">🇷🇺 Rusça</option>
+          <option value="ja">🇯🇵 Japonca</option>
+          <option value="zh-CN">🇨🇳 Çince</option>
+          <option value="it">🇮🇹 İtalyanca</option>
+          <option value="tr">🇹🇷 Türkçe</option>
+        </select>
+      </div>
+      <div class="br">
+        <button class="btn bp" onclick="doTr()">⚡ ${L==='tr'?'Google Translate\'te Aç':'Open in Google Translate'}</button>
+      </div>
+      <div class="rb" id="tr-r"></div>
+    </div>`,
+
+  // 2. BG REMOVE
+  bg:()=>`
+    <div class="mt">🖼️ ${L==='tr'?'Arka Plan Kaldır':'Remove Background'}</div>
+    <div class="md">${L==='tr'?'Görsel seçin, remove.bg\'de işlenir.':'Select image, processed via remove.bg.'}</div>
+    <div class="ta">
+      <div class="up" onclick="document.getElementById('bgi').click()">
+        <div class="ui">📁</div>
+        <p>${L==='tr'?'Görsel seçmek için dokunun':'Tap to select image'}</p>
+        <input type="file" id="bgi" accept="image/*" style="display:none" onchange="prevBG(this)">
+      </div>
+      <img id="img-prev" alt="">
+      <div class="br">
+        <button class="btn bp" onclick="doBG()">🪄 ${L==='tr'?'Arka Planı Kaldır':'Remove Background'}</button>
+      </div>
+      <div class="rb show" style="color:var(--muted);display:block">
+        💡 ${L==='tr'?'Bu araç sizi remove.bg\'ye yönlendirir — ücretsiz 50 görsel/ay.':'This tool redirects to remove.bg — free 50 images/month.'}
+      </div>
+    </div>`,
+
+  // 3. RESIZE
+  rs:()=>`
+    <div class="mt">📐 ${L==='tr'?'Görsel Boyutlandır':'Image Resize'}</div>
+    <div class="md">${L==='tr'?'Görsel yükle, boyut gir, indir.':'Upload image, enter size, download.'}</div>
+    <div class="ta">
+      <div class="up" onclick="document.getElementById('rsi').click()">
+        <div class="ui">🖼️</div>
+        <p>${L==='tr'?'Görsel seçmek için dokunun':'Tap to select image'}</p>
+        <input type="file" id="rsi" accept="image/*" style="display:none" onchange="loadRS(this)">
+      </div>
+      <div id="rs-info" style="display:none;color:var(--muted);font-size:13px;padding:8px 12px;background:var(--card2);border-radius:8px"></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label>${L==='tr'?'Genişlik':'Width'} (px)</label><input class="inp" type="number" id="rsw" placeholder="800"></div>
+        <div style="flex:1"><label>${L==='tr'?'Yükseklik':'Height'} (px)</label><input class="inp" type="number" id="rsh" placeholder="600"></div>
+      </div>
+      <div class="br">
+        <button class="btn bp" onclick="doRS()">📐 ${L==='tr'?'Boyutlandır & İndir':'Resize & Download'}</button>
+      </div>
+      <div class="rb" id="rs-r"></div>
+    </div>`,
+
+  // 4. QR
+  qr:()=>`
+    <div class="mt">📱 ${L==='tr'?'QR Kod Oluştur':'QR Code Generator'}</div>
+    <div class="md">${L==='tr'?'Link ya da metin gir, QR kod hazır.':'Enter link or text, QR code ready.'}</div>
+    <div class="ta">
+      <div>
+        <label>${L==='tr'?'Link veya Metin':'Link or Text'}</label>
+        <input class="inp" type="text" id="qrt" placeholder="https://..." oninput="updateQR()">
+      </div>
+      <div>
+        <label>${L==='tr'?'Boyut':'Size'}</label>
+        <div class="rr">
+          <input type="range" min="120" max="360" value="200" id="qrs" oninput="document.getElementById('qrsv').textContent=this.value+'px';updateQR()">
+          <span class="rv" id="qrsv">200px</span>
+        </div>
+      </div>
+      <div id="qr-wrap"></div>
+      <div class="br">
+        <button class="btn bp" onclick="dlQR()">⬇️ ${L==='tr'?'İndir':'Download'}</button>
+      </div>
+    </div>`,
+
+  // 5. PDF
+  pdf:()=>`
+    <div class="mt">📄 ${L==='tr'?'PDF Araçları':'PDF Tools'}</div>
+    <div class="md">${L==='tr'?'PDF dosyanızı yükleyin, bilgilerini görün.':'Upload your PDF and view its details.'}</div>
+    <div class="ta">
+      <div class="up" onclick="document.getElementById('pdfi').click()">
+        <div class="ui">📄</div>
+        <p>${L==='tr'?'PDF seçmek için dokunun':'Tap to select PDF'}</p>
+        <input type="file" id="pdfi" accept="application/pdf" style="display:none" onchange="loadPDF(this)">
+      </div>
+      <div class="rb" id="pdf-r"></div>
+      <div id="pdf-btns" style="display:none" class="br">
+        <button class="btn bp" onclick="dlPDF()">⬇️ ${L==='tr'?'PDF İndir':'Download PDF'}</button>
+      </div>
+    </div>`,
+
+  // 6. VIDEO
+  vid:()=>`
+    <div class="mt">🎬 ${L==='tr'?'Video Düzenle':'Video Editor'}</div>
+    <div class="md">${L==='tr'?'Video yükle, oynat ve bilgilerini gör.':'Upload video, play and view details.'}</div>
+    <div class="ta">
+      <div class="up" onclick="document.getElementById('vidi').click()">
+        <div class="ui">🎬</div>
+        <p>${L==='tr'?'Video seçmek için dokunun (MP4, MOV)':'Tap to select video (MP4, MOV)'}</p>
+        <input type="file" id="vidi" accept="video/*" style="display:none" onchange="loadVid(this)">
+      </div>
+      <div id="vid-wrap" style="display:none">
+        <video id="vid-player" controls></video>
+        <div id="vid-info"></div>
+        <div style="margin-top:12px">
+          <label>${L==='tr'?'Başlangıç (sn)':'Start (sec)'}</label>
+          <div class="rr"><input type="range" min="0" max="100" value="0" step="0.1" id="vs" oninput="document.getElementById('vsv').textContent=parseFloat(this.value).toFixed(1)+'s'"><span class="rv" id="vsv">0.0s</span></div>
+          <label style="margin-top:8px">${L==='tr'?'Bitiş (sn)':'End (sec)'}</label>
+          <div class="rr"><input type="range" min="0" max="100" value="100" step="0.1" id="ve" oninput="document.getElementById('vev').textContent=parseFloat(this.value).toFixed(1)+'s'"><span class="rv" id="vev">100.0s</span></div>
+        </div>
+        <div class="br" style="margin-top:8px">
+          <button class="btn bp" onclick="prevTrim()">▶ ${L==='tr'?'Kırpılmış Oynat':'Preview Trim'}</button>
+        </div>
+      </div>
+      <div class="rb" id="vid-r"></div>
+    </div>`
+};
+
+// ── TRANSLATE ─────────────────────────────────
+function doTr(){
+  const txt=document.getElementById('ti').value.trim();
+  const tl=document.getElementById('tl').value;
+  if(!txt){alert(L==='tr'?'Lütfen metin girin.':'Please enter text.');return;}
+  const url=`https://translate.google.com/?sl=auto&tl=${tl}&text=${encodeURIComponent(txt)}&op=translate`;
+  window.open(url,'_blank');
+  const r=document.getElementById('tr-r');
+  r.textContent='✅ '+(L==='tr'?'Google Translate açıldı!':'Google Translate opened!');
+  r.classList.add('show','ok');
+}
+
+// ── BG REMOVE ─────────────────────────────────
+function prevBG(i){
+  if(!i.files[0])return;
+  const img=document.getElementById('img-prev');
+  img.src=URL.createObjectURL(i.files[0]);
+  img.style.display='block';
+}
+function doBG(){
+  window.open('https://www.remove.bg','_blank');
+}
+
+// ── RESIZE ────────────────────────────────────
+let rsFile=null;
+function loadRS(i){
+  rsFile=i.files[0];
+  if(!rsFile)return;
+  const img=new Image();
+  img.onload=()=>{
+    const el=document.getElementById('rs-info');
+    el.style.display='block';
+    el.textContent=`📐 ${L==='tr'?'Orijinal':'Original'}: ${img.width}×${img.height}px`;
+    document.getElementById('rsw').value=img.width;
+    document.getElementById('rsh').value=img.height;
+  };
+  img.src=URL.createObjectURL(rsFile);
+}
+function doRS(){
+  if(!rsFile){alert(L==='tr'?'Görsel seçin.':'Select an image.');return;}
+  const w=parseInt(document.getElementById('rsw').value);
+  const h=parseInt(document.getElementById('rsh').value);
+  if(!w||!h)return;
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    const a=document.createElement('a');
+    a.href=c.toDataURL('image/png');
+    a.download=`resized_${w}x${h}.png`;
+    a.click();
+    const r=document.getElementById('rs-r');
+    r.textContent=`✅ ${w}×${h}px — ${L==='tr'?'İndirildi!':'Downloaded!'}`;
+    r.classList.add('show','ok');
+  };
+  img.src=URL.createObjectURL(rsFile);
+}
+
+// ── QR ────────────────────────────────────────
+let qrObj=null;
+function initQR(){updateQR();}
+function updateQR(){
+  const txt=document.getElementById('qrt')?.value||'https://toolboxpro.app';
+  const sz=parseInt(document.getElementById('qrs')?.value||200);
+  const wrap=document.getElementById('qr-wrap');
+  if(!wrap)return;
+  wrap.innerHTML='';
+  const div=document.createElement('div');
+  wrap.appendChild(div);
+  try{
+    qrObj=new QRCode(div,{text:txt||'ToolBox Pro',width:sz,height:sz,colorDark:'#FF5C1A',colorLight:'#1C1C1C',correctLevel:QRCode.CorrectLevel.H});
+  }catch(e){}
+}
+function dlQR(){
+  const img=document.querySelector('#qr-wrap img');
+  const canvas=document.querySelector('#qr-wrap canvas');
+  if(img){const a=document.createElement('a');a.href=img.src;a.download='qrcode.png';a.click();}
+  else if(canvas){const a=document.createElement('a');a.href=canvas.toDataURL();a.download='qrcode.png';a.click();}
+}
+
+// ── PDF ───────────────────────────────────────
+let pdfFile=null;
+function loadPDF(i){
+  pdfFile=i.files[0];
+  if(!pdfFile)return;
+  const r=document.getElementById('pdf-r');
+  r.innerHTML=`📄 <strong>${pdfFile.name}</strong><br>📦 ${L==='tr'?'Boyut':'Size'}: ${(pdfFile.size/1024).toFixed(1)} KB<br>📅 ${L==='tr'?'Tarih':'Date'}: ${new Date(pdfFile.lastModified).toLocaleDateString()}<br>🔖 PDF`;
+  r.classList.add('show');
+  document.getElementById('pdf-btns').style.display='flex';
+}
+function dlPDF(){
+  if(!pdfFile)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(pdfFile);a.download=pdfFile.name;a.click();
+}
+
+// ── VIDEO ─────────────────────────────────────
+function loadVid(i){
+  const file=i.files[0];
+  if(!file)return;
+  const vid=document.getElementById('vid-player');
+  vid.src=URL.createObjectURL(file);
+  document.getElementById('vid-wrap').style.display='block';
+  vid.onloadedmetadata=()=>{
+    const d=vid.duration;
+    document.getElementById('vs').max=d;
+    document.getElementById('ve').max=d;
+    document.getElementById('ve').value=d;
+    document.getElementById('vev').textContent=d.toFixed(1)+'s';
+    const info=document.getElementById('vid-info');
+    info.style.display='block';
+    info.innerHTML=`🎬 <strong>${file.name}</strong><br>⏱️ ${L==='tr'?'Süre':'Duration'}: ${d.toFixed(1)}s (${Math.floor(d/60)}:${String(Math.floor(d%60)).padStart(2,'0')})<br>📦 ${L==='tr'?'Boyut':'Size'}: ${(file.size/1024/1024).toFixed(2)} MB<br>🎞️ ${vid.videoWidth}×${vid.videoHeight}px`;
+  };
+}
+function prevTrim(){
+  const vid=document.getElementById('vid-player');
+  const s=parseFloat(document.getElementById('vs').value);
+  const e=parseFloat(document.getElementById('ve').value);
+  vid.currentTime=s;vid.play();
+  const t=setInterval(()=>{if(vid.currentTime>=e){vid.pause();clearInterval(t);}},100);
+  const r=document.getElementById('vid-r');
+  r.textContent=`▶ ${s.toFixed(1)}s → ${e.toFixed(1)}s`;
+  r.classList.add('show');
+}
+
+// ── STAGGER ───────────────────────────────────
+document.querySelectorAll('.card').forEach((c,i)=>c.style.animationDelay=`${i*0.07+0.2}s`);
+</script>
+</body>
+</html>
